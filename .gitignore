@@ -12,6 +12,9 @@
 *.tfvars.json
 !*.tfvars.example
 
+# Configuration du backend propre a mon compte (nom du compte de stockage).
+backend.hcl
+
 # Plans sauvegardes : ils contiennent l'etat complet de ce qui va etre cree.
 *.tfplan
 tfplan
