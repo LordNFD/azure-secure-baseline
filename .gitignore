@@ -1,0 +1,56 @@
+# Etat Terraform : contient des valeurs sensibles en clair (IDs, parfois des secrets).
+# On le met dans un stockage Azure distant, jamais dans Git.
+*.tfstate
+*.tfstate.*
+
+# Providers et modules telecharges par "terraform init". Lourd et reconstructible.
+.terraform/
+
+# Valeurs reelles des variables (ID d'abonnement, noms propres a mon compte).
+# Le modele sans valeurs reste commitable, voir la ligne de negation.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Plans sauvegardes : ils contiennent l'etat complet de ce qui va etre cree.
+*.tfplan
+tfplan
+
+# Journaux de plantage de Terraform (peuvent contenir des donnees de l'etat).
+crash.log
+crash.*.log
+
+# Fichiers d'override locaux, utiles pour tester sans toucher au code commite.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuration Terraform propre a ma machine.
+.terraformrc
+terraform.rc
+
+# Secrets et cles au sens large. Filet de securite, rien de tout ca ne doit exister ici.
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+
+# Dossier de configuration d'Azure CLI s'il est redirige vers le projet.
+.azure/
+
+# Plugins tflint installes dans le projet.
+.tflint.d/
+
+# Editeur et systeme.
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Brouillons personnels.
+scratch/
