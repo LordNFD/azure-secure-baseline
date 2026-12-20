@@ -1,0 +1,9 @@
+# Modèle de configuration du backend Terraform.
+# Le script bootstrap\bootstrap.ps1 génère directement backend.hcl avec les vraies valeurs.
+# Ce fichier sert seulement à montrer le format.
+
+resource_group_name  = "rg-asb-tfstate-gwc"
+storage_account_name = "<nom affiché par le script de bootstrap>"
+container_name       = "tfstate"
+key                  = "demo.tfstate"
+use_azuread_auth     = true
