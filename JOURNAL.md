@@ -25,3 +25,21 @@ Le script de bootstrap crée le compte de stockage de l'état avec TLS 1.2, sans
 Crédit restant : le portail Azure Sponsorships répond que mon compte n'a pas de parrainage actif, et le portail Azure n'a pas de page de crédits. Je l'ai donc calculé. Le coût réel sur les 30 derniers jours (du 22 novembre au 21 décembre) est de 7,68 €, pour un crédit de départ de 100. Il me reste donc environ 92 (le crédit est annoncé en dollars et le coût s'affiche en euros, donc c'est une approximation). Ce coût vient surtout du TP de groupe, pas du bootstrap.
 
 J'ai créé un budget de 20 € par mois sur l'abonnement (budget-asb-20eur), avec une alerte à 50 % (10 €) et une à 90 % (18 €), envoyées par e-mail. Microsoft indique que cette offre n'est pas prise en charge par Cost Management, mais la création a fonctionné. Reste à voir si les alertes arrivent vraiment, la première évaluation prend quelques heures. Un budget n'arrête rien, il prévient seulement. Je continue donc à détruire les ressources à la fin de chaque session.
+
+## 21 décembre 2026
+
+Pour la configuration naïve du dossier `before/`, je voulais forcer TLS 1.0 sur le compte de stockage. `terraform validate` refuse : la version 5 du fournisseur azurerm n'accepte que `TLS1_2`. J'ai retiré la ligne et laissé un commentaire. Un attribut était aussi marqué comme déprécié (`public_network_access_enabled` sur le compte de stockage). Je l'ai retiré aussi, la valeur par défaut laisse l'accès ouvert.
+
+Le fichier `checkov.exe` n'existe pas dans mon environnement Python sous Windows, il n'y a que `checkov.cmd`. Je lance donc `python.exe -m checkov.main`.
+
+Premier scan de `before/` : 28 contrôles réussis, 21 échoués, sur 7 ressources. Le rapport est dans `reports/checkov-avant.txt`. Deux limites de checkov m'ont surpris. Le contrôle CKV_AZURE_3 (HTTPS obligatoire) passe alors que `https_traffic_only_enabled = false`, parce qu'il lit encore l'ancien nom de l'attribut. Et le faux mot de passe écrit en clair dans le Key Vault n'est détecté ni par checkov ni par gitleaks. Je ne dois donc pas croire qu'un scan vert veut dire que tout va bien.
+
+Pour combler le premier trou, j'ai écrit trois règles checkov personnalisées : HTTPS obligatoire, RBAC sur le Key Vault, étiquettes `owner` et `project` sur les groupes de ressources. Premier piège : checkov charge tout seul le fichier `.checkov.yaml` du dossier courant. Depuis la racine, il ignorait `before/` (je l'y avais exclu exprès) et mes règles semblaient ne rien faire. Je lance maintenant le test depuis `before/` avec `--external-checks-dir`. Résultat : 28 réussis, 24 échoués, avec mes trois règles bien présentes.
+
+Les contrôles tournent sur chaque pull request avec GitHub Actions : format, validation, tflint, puis checkov. Le dossier `.github` est protégé pour l'outil qui m'aide, j'ai donc créé le fichier du workflow moi-même dans VS Code.
+
+Preuve que le blocage marche : j'ai ouvert une pull request volontairement non conforme (un groupe de ressources sans étiquettes et un compte de stockage sans HTTPS). Format et tflint sont passés, checkov a échoué avec 4 contrôles réussis et 13 échoués, dont mes règles CKV2_ASB_1 et CKV2_ASB_3. Je l'ai fermée sans la fusionner.
+
+Au départ, le bouton de fusion restait actif malgré la croix rouge, car rien n'obligeait à attendre les contrôles. J'ai donc créé une règle sur la branche `main` (ruleset `proteger-main`) : pull request obligatoire, les deux contrôles requis, pas de force push, pas de suppression, aucun contournement. Depuis, le bouton est grisé sur la pull request de preuve. GitHub m'a demandé mon mot de passe pour la créer, et la première tentative a échoué parce que la fenêtre s'était fermée.
+
+À faire : trouver un moyen de détecter un secret écrit en dur dans le code Terraform, sinon l'écrire dans les limites du projet.
