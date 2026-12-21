@@ -1,0 +1,531 @@
+terraform scan results:
+
+Passed checks: 28, Failed checks: 21, Skipped checks: 0
+
+Check: CKV_AZURE_183: "Ensure that VNET uses local DNS addresses"
+	PASSED for resource: azurerm_virtual_network.main
+	File: \main.tf:18-23
+Check: CKV_AZURE_182: "Ensure that VNET has at least 2 connected DNS Endpoints"
+	PASSED for resource: azurerm_virtual_network.main
+	File: \main.tf:18-23
+Check: CKV_AZURE_252: "Ensure that CIFS (UDP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_260: "Ensure that DNS (TCP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_261: "Ensure that DNS (UDP port 53) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_253: "Ensure that FTP (TCP port 21) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_254: "Ensure that FTP-Data (TCP port 20) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_160: "Ensure that HTTP (port 80) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_255: "Ensure that ICMP access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_256: "Ensure that MSQL (TCP port 4333) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_257: "Ensure that MySQL (TCP port 3306) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_259: "Ensure that NetBIOS Datagram Service (UDP port 138) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_258: "Ensure that NetBIOS Name Service (UDP port 137) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_262: "Ensure that PostgreSQL (TCP port 5432) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_270: "Ensure that SMB (TCP port 445) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_263: "Ensure that SMTP (TCP port 25) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_264: "Ensure that SQL Server (TCP port 1433) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_265: "Ensure that SQL Server Browser (UDP port 1434) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_266: "Ensure that Telnet (TCP port 23) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_77: "Ensure that UDP Services are restricted from the Internet "
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_267: "Ensure that VNC Listener (TCP port 5500) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_268: "Ensure that VNC Server (TCP port 5900) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_269: "Ensure that Windows RPC (TCP port 135) access is restricted from the internet"
+	PASSED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+Check: CKV_AZURE_36: "Ensure 'Trusted Microsoft Services' is enabled for Storage Account access"
+	PASSED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+Check: CKV_AZURE_43: "Ensure Storage Accounts adhere to the naming rules"
+	PASSED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+Check: CKV_AZURE_3: "Ensure that 'enable_https_traffic_only' is enabled"
+	PASSED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+Check: CKV_AZURE_244: "Avoid the use of local users for Azure Storage unless necessary"
+	PASSED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+Check: CKV_AZURE_111: "Ensure that key vault enables soft delete"
+	PASSED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+Check: CKV_AZURE_9: "Ensure that RDP access is restricted from the internet"
+	FAILED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+
+		33 | resource "azurerm_network_security_group" "main" {
+		34 |   name                = "nsg-before"
+		35 |   location            = azurerm_resource_group.main.location
+		36 |   resource_group_name = azurerm_resource_group.main.name
+		37 | 
+		38 |   # Erreur voulue : SSH ouvert à tout Internet.
+		39 |   security_rule {
+		40 |     name                       = "ssh-ouvert"
+		41 |     priority                   = 100
+		42 |     direction                  = "Inbound"
+		43 |     access                     = "Allow"
+		44 |     protocol                   = "Tcp"
+		45 |     source_port_range          = "*"
+		46 |     destination_port_range     = "22"
+		47 |     source_address_prefix      = "*"
+		48 |     destination_address_prefix = "*"
+		49 |   }
+		50 | 
+		51 |   # Erreur voulue : RDP ouvert à tout Internet.
+		52 |   security_rule {
+		53 |     name                       = "rdp-ouvert"
+		54 |     priority                   = 110
+		55 |     direction                  = "Inbound"
+		56 |     access                     = "Allow"
+		57 |     protocol                   = "Tcp"
+		58 |     source_port_range          = "*"
+		59 |     destination_port_range     = "3389"
+		60 |     source_address_prefix      = "*"
+		61 |     destination_address_prefix = "*"
+		62 |   }
+		63 | }
+
+Check: CKV_AZURE_10: "Ensure that SSH access is restricted from the internet"
+	FAILED for resource: azurerm_network_security_group.main
+	File: \main.tf:33-63
+
+		33 | resource "azurerm_network_security_group" "main" {
+		34 |   name                = "nsg-before"
+		35 |   location            = azurerm_resource_group.main.location
+		36 |   resource_group_name = azurerm_resource_group.main.name
+		37 | 
+		38 |   # Erreur voulue : SSH ouvert à tout Internet.
+		39 |   security_rule {
+		40 |     name                       = "ssh-ouvert"
+		41 |     priority                   = 100
+		42 |     direction                  = "Inbound"
+		43 |     access                     = "Allow"
+		44 |     protocol                   = "Tcp"
+		45 |     source_port_range          = "*"
+		46 |     destination_port_range     = "22"
+		47 |     source_address_prefix      = "*"
+		48 |     destination_address_prefix = "*"
+		49 |   }
+		50 | 
+		51 |   # Erreur voulue : RDP ouvert à tout Internet.
+		52 |   security_rule {
+		53 |     name                       = "rdp-ouvert"
+		54 |     priority                   = 110
+		55 |     direction                  = "Inbound"
+		56 |     access                     = "Allow"
+		57 |     protocol                   = "Tcp"
+		58 |     source_port_range          = "*"
+		59 |     destination_port_range     = "3389"
+		60 |     source_address_prefix      = "*"
+		61 |     destination_address_prefix = "*"
+		62 |   }
+		63 | }
+
+Check: CKV_AZURE_59: "Ensure that Storage accounts disallow public access"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV_AZURE_33: "Ensure Storage logging is enabled for Queue service for read, write and delete requests"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV_AZURE_44: "Ensure Storage Account is using the latest version of TLS encryption"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV_AZURE_206: "Ensure that Storage Accounts use replication"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV_AZURE_190: "Ensure that Storage blobs restrict public access"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV_AZURE_189: "Ensure that Azure Key Vault disables public network access"
+	FAILED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+
+		87  | resource "azurerm_key_vault" "main" {
+		88  |   name                = "kv-asb-before-001"
+		89  |   location            = azurerm_resource_group.main.location
+		90  |   resource_group_name = azurerm_resource_group.main.name
+		91  |   tenant_id           = data.azurerm_client_config.current.tenant_id
+		92  |   sku_name            = "standard"
+		93  | 
+		94  |   # Erreurs voulues : pas de protection contre la purge,
+		95  |   # pas de modèle RBAC, accès public ouvert, pas de règle réseau.
+		96  |   purge_protection_enabled      = false
+		97  |   soft_delete_retention_days    = 7
+		98  |   rbac_authorization_enabled    = false
+		99  |   public_network_access_enabled = true
+		100 | }
+
+Check: CKV_AZURE_109: "Ensure that key vault allows firewall rules settings"
+	FAILED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+
+		87  | resource "azurerm_key_vault" "main" {
+		88  |   name                = "kv-asb-before-001"
+		89  |   location            = azurerm_resource_group.main.location
+		90  |   resource_group_name = azurerm_resource_group.main.name
+		91  |   tenant_id           = data.azurerm_client_config.current.tenant_id
+		92  |   sku_name            = "standard"
+		93  | 
+		94  |   # Erreurs voulues : pas de protection contre la purge,
+		95  |   # pas de modèle RBAC, accès public ouvert, pas de règle réseau.
+		96  |   purge_protection_enabled      = false
+		97  |   soft_delete_retention_days    = 7
+		98  |   rbac_authorization_enabled    = false
+		99  |   public_network_access_enabled = true
+		100 | }
+
+Check: CKV_AZURE_110: "Ensure that key vault enables purge protection"
+	FAILED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+
+		87  | resource "azurerm_key_vault" "main" {
+		88  |   name                = "kv-asb-before-001"
+		89  |   location            = azurerm_resource_group.main.location
+		90  |   resource_group_name = azurerm_resource_group.main.name
+		91  |   tenant_id           = data.azurerm_client_config.current.tenant_id
+		92  |   sku_name            = "standard"
+		93  | 
+		94  |   # Erreurs voulues : pas de protection contre la purge,
+		95  |   # pas de modèle RBAC, accès public ouvert, pas de règle réseau.
+		96  |   purge_protection_enabled      = false
+		97  |   soft_delete_retention_days    = 7
+		98  |   rbac_authorization_enabled    = false
+		99  |   public_network_access_enabled = true
+		100 | }
+
+Check: CKV_AZURE_42: "Ensure the key vault is recoverable"
+	FAILED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+
+		87  | resource "azurerm_key_vault" "main" {
+		88  |   name                = "kv-asb-before-001"
+		89  |   location            = azurerm_resource_group.main.location
+		90  |   resource_group_name = azurerm_resource_group.main.name
+		91  |   tenant_id           = data.azurerm_client_config.current.tenant_id
+		92  |   sku_name            = "standard"
+		93  | 
+		94  |   # Erreurs voulues : pas de protection contre la purge,
+		95  |   # pas de modèle RBAC, accès public ouvert, pas de règle réseau.
+		96  |   purge_protection_enabled      = false
+		97  |   soft_delete_retention_days    = 7
+		98  |   rbac_authorization_enabled    = false
+		99  |   public_network_access_enabled = true
+		100 | }
+
+Check: CKV_AZURE_114: "Ensure that key vault secrets have "content_type" set"
+	FAILED for resource: azurerm_key_vault_secret.db
+	File: \main.tf:104-109
+
+		104 | resource "azurerm_key_vault_secret" "db" {
+		105 |   name         = "mot-de-passe-base"
+		106 |   value        = "Faux-Mot-De-Passe-123!"
+		107 |   key_vault_id = azurerm_key_vault.main.id
+		108 |   # Erreur voulue : pas de date d'expiration ni de type de contenu.
+		109 | }
+
+Check: CKV_AZURE_41: "Ensure that the expiration date is set on all secrets"
+	FAILED for resource: azurerm_key_vault_secret.db
+	File: \main.tf:104-109
+
+		104 | resource "azurerm_key_vault_secret" "db" {
+		105 |   name         = "mot-de-passe-base"
+		106 |   value        = "Faux-Mot-De-Passe-123!"
+		107 |   key_vault_id = azurerm_key_vault.main.id
+		108 |   # Erreur voulue : pas de date d'expiration ni de type de contenu.
+		109 | }
+
+Check: CKV2_AZURE_32: "Ensure private endpoint is configured to key vault"
+	FAILED for resource: azurerm_key_vault.main
+	File: \main.tf:87-100
+
+		87  | resource "azurerm_key_vault" "main" {
+		88  |   name                = "kv-asb-before-001"
+		89  |   location            = azurerm_resource_group.main.location
+		90  |   resource_group_name = azurerm_resource_group.main.name
+		91  |   tenant_id           = data.azurerm_client_config.current.tenant_id
+		92  |   sku_name            = "standard"
+		93  | 
+		94  |   # Erreurs voulues : pas de protection contre la purge,
+		95  |   # pas de modèle RBAC, accès public ouvert, pas de règle réseau.
+		96  |   purge_protection_enabled      = false
+		97  |   soft_delete_retention_days    = 7
+		98  |   rbac_authorization_enabled    = false
+		99  |   public_network_access_enabled = true
+		100 | }
+
+Check: CKV2_AZURE_40: "Ensure storage account is not configured with Shared Key authorization"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV2_AZURE_47: "Ensure storage account is configured without blob anonymous access"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV2_AZURE_41: "Ensure storage account is configured with SAS expiration policy"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV2_AZURE_38: "Ensure soft-delete is enabled on Azure storage account"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV2_AZURE_33: "Ensure storage account is configured with private endpoint"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
+Check: CKV2_AZURE_31: "Ensure VNET subnet is configured with a Network Security Group (NSG)"
+	FAILED for resource: azurerm_subnet.main
+	File: \main.tf:25-31
+
+		25 | resource "azurerm_subnet" "main" {
+		26 |   name                 = "snet-before"
+		27 |   resource_group_name  = azurerm_resource_group.main.name
+		28 |   virtual_network_name = azurerm_virtual_network.main.name
+		29 |   address_prefixes     = ["10.0.1.0/24"]
+		30 |   # Erreur voulue : pas de groupe de sécurité réseau associé au sous-réseau.
+		31 | }
+
+Check: CKV2_AZURE_1: "Ensure storage for critical data are encrypted with Customer Managed Key"
+	FAILED for resource: azurerm_storage_account.main
+	File: \main.tf:67-83
+
+		67 | resource "azurerm_storage_account" "main" {
+		68 |   name                     = "stasbbefore001"
+		69 |   resource_group_name      = azurerm_resource_group.main.name
+		70 |   location                 = azurerm_resource_group.main.location
+		71 |   account_tier             = "Standard"
+		72 |   account_replication_type = "LRS"
+		73 | 
+		74 |   # Erreurs voulues : accès public aux blobs, HTTP autorisé,
+		75 |   # clé partagée active, réseau ouvert à tous.
+		76 |   # Le TLS ancien n'est plus possible : le fournisseur refuse
+		77 |   # tout autre choix que TLS1_2, donc la ligne est retirée.
+		78 |   allow_nested_items_to_be_public = true
+		79 |   https_traffic_only_enabled      = false
+		80 |   shared_access_key_enabled       = true
+		81 |   # Le réseau public reste ouvert, c'est le comportement par défaut.
+		82 |   # L'argument public_network_access_enabled est obsolète, donc non écrit.
+		83 | }
+
