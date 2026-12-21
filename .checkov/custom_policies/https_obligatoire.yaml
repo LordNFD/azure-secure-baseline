@@ -1,0 +1,14 @@
+# Règle 1 : combler un faux négatif de checkov.
+# Le contrôle CKV_AZURE_3 cherche l'ancien nom de l'argument et laisse passer
+# https_traffic_only_enabled = false. Celle-ci vise le nouveau nom.
+metadata:
+  id: "CKV2_ASB_1"
+  name: "Le compte de stockage doit imposer HTTPS (argument https_traffic_only_enabled)"
+  category: "NETWORKING"
+definition:
+  cond_type: "attribute"
+  resource_types:
+    - "azurerm_storage_account"
+  attribute: "https_traffic_only_enabled"
+  operator: "not_equals"
+  value: false

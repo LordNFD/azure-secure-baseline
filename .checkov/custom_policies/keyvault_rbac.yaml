@@ -1,0 +1,13 @@
+# Règle 2 : le Key Vault doit utiliser les rôles Azure (RBAC),
+# pas l'ancien modèle de politiques d'accès.
+metadata:
+  id: "CKV2_ASB_2"
+  name: "Le Key Vault doit activer l'autorisation par RBAC"
+  category: "IAM"
+definition:
+  cond_type: "attribute"
+  resource_types:
+    - "azurerm_key_vault"
+  attribute: "rbac_authorization_enabled"
+  operator: "equals"
+  value: true
