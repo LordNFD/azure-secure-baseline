@@ -1,0 +1,49 @@
+name: Contrôles de pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+# Droits minimaux : ces contrôles ne font que lire le code.
+permissions:
+  contents: read
+
+jobs:
+  qualite:
+    name: Format, validation, tflint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-terraform@v4
+
+      - name: Format Terraform
+        run: terraform fmt -check -recursive
+
+      - name: Validation Terraform
+        # Pas de backend ni de connexion Azure : on ne vérifie que la syntaxe.
+        run: |
+          for dossier in $(find . -name '*.tf' -not -path '*/.terraform/*' -printf '%h\n' | sort -u); do
+            echo "Validation de $dossier"
+            terraform -chdir="$dossier" init -backend=false -input=false
+            terraform -chdir="$dossier" validate
+          done
+
+      - uses: terraform-linters/setup-tflint@v6
+
+      - name: tflint
+        run: tflint --recursive
+
+  securite:
+    name: Analyse de sécurité checkov
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Installer checkov
+        # Même version que sur mon poste, pour avoir les mêmes résultats.
+        run: pip install checkov==3.4.15
+
+      - name: checkov
+        # La configuration est dans .checkov.yaml (dossier before/ exclu).
+        run: checkov --config-file .checkov.yaml
