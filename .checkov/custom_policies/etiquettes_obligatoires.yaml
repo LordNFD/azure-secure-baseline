@@ -1,0 +1,18 @@
+# Règle 3 : chaque groupe de ressources doit porter les étiquettes
+# owner et project, pour savoir à qui il appartient et le retrouver.
+metadata:
+  id: "CKV2_ASB_3"
+  name: "Le groupe de ressources doit avoir les étiquettes owner et project"
+  category: "GENERAL_SECURITY"
+definition:
+  and:
+    - cond_type: "attribute"
+      resource_types:
+        - "azurerm_resource_group"
+      attribute: "tags.owner"
+      operator: "exists"
+    - cond_type: "attribute"
+      resource_types:
+        - "azurerm_resource_group"
+      attribute: "tags.project"
+      operator: "exists"

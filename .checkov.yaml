@@ -1,0 +1,13 @@
+# Configuration de checkov, la même en local et dans la CI.
+framework:
+  - terraform
+directory:
+  - .
+# before/ est volontairement mauvais, son rapport est dans reports/.
+skip-path:
+  - before
+# Mes règles personnalisées.
+external-checks-dir:
+  - .checkov/custom_policies
+compact: true
+quiet: true
