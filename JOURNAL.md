@@ -22,6 +22,6 @@ Autre piège : `az` est un fichier `.cmd`, et PowerShell 5.1 retire les guilleme
 
 Le script de bootstrap crée le compte de stockage de l'état avec TLS 1.2, sans accès public, sans clé partagée, avec versions et suppression douce de 7 jours. Je l'ai vérifié en relisant les propriétés avec `az storage account show`.
 
-Crédit restant après le bootstrap : [X]. Le portail Azure Sponsorships répond que mon compte n'a pas de parrainage actif, et le menu Facturation du portail Azure n'a pas de page de crédits. Je le relèverai autrement et je le noterai ici.
+Crédit restant : le portail Azure Sponsorships répond que mon compte n'a pas de parrainage actif, et le portail Azure n'a pas de page de crédits. Je l'ai donc calculé. Le coût réel sur les 30 derniers jours (du 22 novembre au 21 décembre) est de 7,68 €, pour un crédit de départ de 100. Il me reste donc environ 92 (le crédit est annoncé en dollars et le coût s'affiche en euros, donc c'est une approximation). Ce coût vient surtout du TP de groupe, pas du bootstrap.
 
-Aucun budget n'existe encore sur l'abonnement. La page des budgets s'ouvre, mais Microsoft indique que cette offre n'est pas prise en charge par Cost Management. Je teste la création avant de compter dessus.
+J'ai créé un budget de 20 € par mois sur l'abonnement (budget-asb-20eur), avec une alerte à 50 % (10 €) et une à 90 % (18 €), envoyées par e-mail. Microsoft indique que cette offre n'est pas prise en charge par Cost Management, mais la création a fonctionné. Reste à voir si les alertes arrivent vraiment, la première évaluation prend quelques heures. Un budget n'arrête rien, il prévient seulement. Je continue donc à détruire les ressources à la fin de chaque session.
