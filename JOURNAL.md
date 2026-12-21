@@ -10,7 +10,6 @@ J'ai demandé une version de référence du `.gitignore` plutôt que de l'écrir
 
 gitleaks passe avant chaque commit, et sur tout l'historique avant la publication.
 
-
 Le TP de groupe avait laissé des ressources dans mon abonnement (deux machines virtuelles, une IP publique, un Key Vault). Elles consommaient mon crédit : 5,18 € de coût affiché sur la période, 8,30 € prévus. J'ai supprimé le groupe `rg-tp-securite`.
 
 Le tenant de l'université fait expirer la MFA vite. La suppression a échoué avec l'erreur AADSTS50078. Il a fallu refaire `az login` avec `--claims-challenge`. Au passage, j'ai collé la commande avec des textes d'exemple entre chevrons au lieu des vraies valeurs, ce qui a produit une erreur sans rapport.
@@ -23,4 +22,6 @@ Autre piège : `az` est un fichier `.cmd`, et PowerShell 5.1 retire les guilleme
 
 Le script de bootstrap crée le compte de stockage de l'état avec TLS 1.2, sans accès public, sans clé partagée, avec versions et suppression douce de 7 jours. Je l'ai vérifié en relisant les propriétés avec `az storage account show`.
 
-Crédit restant après le bootstrap, relevé sur le portail Azure Sponsorships : [X].
+Crédit restant après le bootstrap : [X]. Le portail Azure Sponsorships répond que mon compte n'a pas de parrainage actif, et le menu Facturation du portail Azure n'a pas de page de crédits. Je le relèverai autrement et je le noterai ici.
+
+Aucun budget n'existe encore sur l'abonnement. La page des budgets s'ouvre, mais Microsoft indique que cette offre n'est pas prise en charge par Cost Management. Je teste la création avant de compter dessus.
